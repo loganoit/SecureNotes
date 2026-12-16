@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SecureNotes - Dashboard</title>
+</head>
+
+<body>
+    <h1>SecureNotes Dashboard</h1>
+
+    {% if error %}
+    <p>{{ error }}</p>
+    {% endif %}
+
+    <h2>Create a Private Note</h2>
+
+    <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <textarea name="content" required maxlength="1000"></textarea>
+        <button type="submit">Save Note</button>
+    </form>
+
+    <h2>My Private Notes</h2>
+
+    <ul>
+        {% for note in notes %}
+        <li>
+            {{ note.content }}
+            <form method="POST" action="{{ url_for('delete_note', note_id=note.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit">Logout</button>
+    </form>
+</body>
+
+</html>

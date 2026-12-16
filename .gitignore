@@ -1,0 +1,23 @@
+#Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+#Sensitive configuration and keys
+.env
+.env.*
+*.key
+
+#Database and application secrets
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+#macOS files
+.DS_Store
+
+#Log files
+*.log
